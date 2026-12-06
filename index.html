@@ -41,9 +41,6 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .tile{font-size:14px;font-weight:500;padding:8px 4px;margin:0 10px;border-bottom:2px solid transparent;color:var(--mu);transition:color .15s,border-color .15s}
 .tile:hover{color:var(--hd)}
 .tile[aria-current=page]{color:var(--hd);border-bottom-color:var(--hd)}
-.lg{font-size:14px;font-weight:500;color:var(--mu);margin-left:10px;white-space:nowrap}
-.lg button{font:inherit;color:inherit;background:none;border:0;padding:2px;cursor:pointer}
-.lg button[aria-pressed=true],.lg button:hover{color:var(--hd)}
 
 .wrap{max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
 .view{display:block}
@@ -67,8 +64,8 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cn{position:absolute;left:-30px;top:20px;bottom:-26px;width:22px}
 .cn svg{display:block;width:100%;height:100%;overflow:visible}
 .dr{fill:none;stroke:var(--mu);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out}
-.cn .dr{stroke-opacity:.7;vector-effect:non-scaling-stroke;stroke-dasharray:none;stroke-dashoffset:0;transition:none}.cn{clip-path:inset(0 0 100% 0);transition:clip-path .9s ease-out}.fx.in .cn{clip-path:inset(0 0 -4px 0)}
-.fx.in .dr{stroke-dashoffset:0}.cn{clip-path:none}
+.cn .dr{stroke-opacity:.7;vector-effect:non-scaling-stroke;stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+.fx.in .dr{stroke-dashoffset:0}
 .cbtn{font:inherit;font-size:13px;font-weight:500;color:var(--tx);background:none;border:1.5px solid var(--tx);border-radius:99px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
 .cbtn:hover{background:var(--tx);color:var(--hf)}
 .cl{margin:28px 0 0;font-size:16px;font-weight:600;line-height:1.7;color:var(--tx)}
@@ -104,7 +101,7 @@ body[data-view=gastos] #v-gastos{display:block}
 @keyframes br{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .bl{transform-origin:18px 14px;animation:bk 4.5s infinite}
 @keyframes bk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.lk{animation:lk 6s ease-in-out infinite}
+.ey{animation:lk 6s ease-in-out infinite}
 @keyframes lk{0%,30%,100%{transform:translateX(0)}40%,60%{transform:translateX(1.4px)}70%,85%{transform:translateX(-1.4px)}}
 .z{font:500 7px Inter,sans-serif;fill:#94AEC6;opacity:0;animation:zz 3.2s ease-in infinite}
 .z2{font-size:9px;animation-delay:1.4s}
@@ -120,7 +117,6 @@ body[data-view=gastos] #v-gastos{display:block}
   .nav{padding:14px 24px 0}
   .logo img{height:38px}
   .lk .tile{display:none}
-  .lg{margin-left:0}
   .lk{gap:10px}
   .wrap{padding:0 24px}
   .view{display:none}
@@ -161,7 +157,94 @@ body[data-view=gastos] #v-gastos{display:block}
   .bb a svg{font-size:20px}
   .bb a[aria-current=page]{background:color-mix(in srgb,var(--hb) 90%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);color:var(--hf);text-shadow:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.f,.bl,.lk,.z{animation:none!important}.z{opacity:.8}.dr{stroke-dashoffset:0}.cn{clip-path:none}html{scroll-behavior:auto}}
+
+/* ===== v2 · 6 dic 2026 ===== */
+.who{font-family:var(--fh);font-weight:600}
+.t1,.st,.tt,.sm,.d,.upd,.cl,.pill,.chip{font-family:Inter,system-ui,sans-serif}
+.t1{font-weight:600;letter-spacing:0}
+.lb{font-weight:700;color:var(--tx)}
+.upd,.chip{font-size:12px}
+.cn{clip-path:inset(0 0 100% 0)}
+.fx.in .cn{animation:cnr .9s ease-out both}
+@keyframes cnr{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -4px 0)}}
+/* interruptor EN|ES */
+.sl{position:relative;display:inline-block;vertical-align:middle;height:32px;padding:3px;background:var(--cd);border:1px solid var(--ln);border-radius:99px;font:inherit;font-size:12px;font-weight:500;flex:none;margin-left:12px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:inherit}
+.sl::before{content:'';position:absolute;inset:-6px}
+.sl .in{position:relative;display:grid;grid-template-columns:30px 30px;height:24px}
+.sl .kn{position:absolute;top:0;left:0;width:30px;height:24px;border-radius:99px;background:var(--hd);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:left .3s cubic-bezier(.3,1.35,.5,1)}
+.sl.es .kn{left:30px}
+.sl .o{position:relative;z-index:1;text-align:center;line-height:24px;color:var(--mu);transition:color .2s}
+.sl:not(.es) .o:nth-child(2),.sl.es .o:nth-child(3){color:var(--sb)}
+.sl.drag{cursor:grabbing}
+.sl.drag .kn{transition:none}
+.sl.pv-es .o:nth-child(3){color:var(--sb)}
+.sl.pv-es .o:nth-child(2){color:var(--mu)}
+.sl.pv-en .o:nth-child(2){color:var(--sb)}
+.sl.pv-en .o:nth-child(3){color:var(--mu)}
+/* mano que señala + tarjetas de contacto */
+.ph{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.2em;color:var(--hd);transform:rotate(180deg);transition:transform .4s cubic-bezier(.3,1.35,.5,1)}
+.sw{position:relative;display:inline-block;width:18px;height:18px;flex:none}
+.sw .i{position:absolute;inset:0;width:18px;height:18px;transition:opacity .15s,transform .2s}
+.sw .hd2{opacity:0;transform:scale(.7) rotate(0deg);transform-origin:70% 90%}
+.card:hover .sw .ml,.card:active .sw .ml{opacity:0;transform:scale(.7)}
+.card:hover .sw .hd2,.card:active .sw .hd2{opacity:1;transform:scale(1);animation:wv .9s ease-in-out .15s 2}
+@keyframes wv{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}50%{transform:rotate(-10deg)}75%{transform:rotate(14deg)}}
+.card.dc{overflow:hidden}
+.sw .ar{transition:none}
+.card.dc:hover .sw .ar,.card.dc:active .sw .ar{animation:fall 2s linear 1}
+@keyframes fall{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.55,0,1,.7)}42%{transform:translateY(32px)}42.01%{transform:translateY(-32px);animation-timing-function:cubic-bezier(.15,.85,.3,1)}100%{transform:translateY(0)}}
+.card{flex-direction:row;gap:10px;min-height:0;padding:14px 16px;background:var(--cd);border:0;border-radius:12px;font-size:16px}
+.card svg.i{font-size:18px}
+.card:hover{background:var(--hb);color:var(--hf)}
+.g3{gap:10px;margin-top:12px;max-width:560px}
+@media(min-width:641px){
+  #v-home{padding:clamp(48px,6vw,64px) 0 0}
+  #v-projects{padding:80px 0 0}
+  #v-fun{padding:80px 0 clamp(48px,6vw,64px)}
+  .who{font-size:20px}
+  .t1{margin-top:40px;font-size:16px;line-height:1.7;max-width:600px}
+  #v-home .t1+.sm{margin-top:14px}
+  .st{font-size:20px;line-height:1.1}
+  .sm,#v-home .sm,#v-gastos .sm{font-size:16px}
+  #v-projects .sm,#v-fun .sm{margin-top:10px}
+  .st+.sm+.pj,.pj{margin-top:22px}
+  .pj{gap:16px}
+  .pc{padding:24px;gap:12px;border-radius:12px}
+  .tt{font-size:18px;line-height:1.25}
+  .d{font-size:16px}
+  .pill{font-size:16px}
+}
+@media(max-width:640px){
+  .who{font-size:18px}
+  .upd{margin-top:6px}
+  .t1{margin-top:26px;font-size:14px;line-height:1.65}
+  #v-home .t1+.sm{margin-top:12px}
+  .st{font-size:18px;line-height:1.1}
+  .sm,#v-home .sm,#v-gastos .sm{font-size:14px}
+  .tt{font-size:16px;line-height:1.25}
+  .d{font-size:14px}
+  .pill{font-size:14px}
+  .pc,.pc.soon{border-radius:16px;padding:14px 16px;gap:6px}
+  .cl{font-size:14px;margin-top:20px}
+  .sl{margin-left:0}
+  .g3{gap:8px;margin-top:12px;max-width:none}
+  .card{gap:8px;padding:13px 0;font-size:14px;min-height:0}
+  .card svg.i{font-size:18px}
+  .bb{padding:4px;gap:4px}
+  .bb a{position:relative;z-index:1;font-size:11px;line-height:1.15;gap:0;min-height:52px;padding:0 8px;transition:color .2s}
+  .bb a svg{font-size:14px}
+  .bb a[aria-current=page]{background:none;box-shadow:none}
+  .bb a[aria-current=page],.bb a.hot{color:var(--hf);text-shadow:none}
+  .bb.drag a[aria-current=page]:not(.hot){color:var(--tx);text-shadow:0 1px 8px rgba(8,20,34,.7)}
+  .bb{touch-action:none;-webkit-user-select:none;user-select:none}
+  .bb a{-webkit-user-drag:none;-webkit-touch-callout:none}
+  .bb .pl{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:99px;background:color-mix(in srgb,var(--hb) 90%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);transition:left .38s cubic-bezier(.3,1.35,.5,1),width .38s cubic-bezier(.3,1.35,.5,1),transform .2s;z-index:0}
+  .bb.drag .pl{transition:transform .2s;transform:scale(1.08)}
+}
+.bb .pl{display:none}
+@media(max-width:640px){.bb .pl{display:block}}
+@media(prefers-reduced-motion:reduce){.ph{transition:none}.card:hover .sw .hd2,.card:active .sw .hd2,.card.dc:hover .sw .ar,.card.dc:active .sw .ar{animation:none}.fx.in .cn{animation:none;clip-path:none}.sl .kn{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.f,.bl,.lk,.z{animation:none!important}.z{opacity:.8}.dr{stroke-dashoffset:0}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -170,6 +253,10 @@ body[data-view=gastos] #v-gastos{display:block}
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></symbol>
   <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M12 17v-6"/><path d="M9.5 14.5l2.5 2.5l2.5 -2.5"/></symbol>
+  <symbol id="i-cvf" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/></symbol>
+  <symbol id="i-cva" viewBox="0 0 24 24"><path d="M12 17v-6"/><path d="M9.5 14.5l2.5 2.5l2.5 -2.5"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5"/><path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a70 70 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></symbol>
@@ -183,8 +270,7 @@ body[data-view=gastos] #v-gastos{display:block}
     <nav class="lk" aria-label="Main">
       <a href="#/projects" class="tile" data-route="projects" data-t="projects">Projects</a>
       <a href="#/fun" class="tile" data-route="fun" data-t="fun">Fun stuff</a>
-      <button type="button" class="cbtn" id="cbtn" data-t="ct">Contact</button>
-      <span class="lg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button> | <button type="button" data-lang="es" aria-pressed="false">ES</button></span>
+      <button type="button" class="sl" id="sl" role="switch" aria-label="Language" aria-checked="false"><span class="in"><span class="kn"></span><span class="o">EN</span><span class="o">ES</span></span></button>
     </nav>
   </div>
 </header>
@@ -199,16 +285,16 @@ body[data-view=gastos] #v-gastos{display:block}
       <p class="sm p1" data-t="p1"></p>
       <h2 class="lb" data-t="lb2"></h2>
       <div class="fx">
-      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M16.4 12.6C16.5 15.4 13.8 17.3 11 17C8.1 16.7 5.7 14.1 6.1 11.2C6.5 8.3 9.1 6.7 11.9 7C14.6 7.3 16.2 9.5 16 12.1" style="transition-delay:0.0s"/></svg><span class="cn" style="transition-delay:0.5s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C5 12 17 26 11 40C5 54 16 70 11.5 84C9 92 12 96 11 100"/></svg></span><p class="sm" data-t="p1b"></p></div>
-      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M15.9 11.3C16.3 14.1 14 17 11.2 16.9C8.3 16.8 6.1 14.4 6.3 11.6C6.5 8.7 8.9 6.8 11.7 7C14.3 7.2 16.3 9.3 16.1 12" style="transition-delay:0.9s"/></svg><span class="cn" style="transition-delay:1.4s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C17 10 5 28 11 44C16 58 6 72 11 86C13 92 9.5 97 11 100"/></svg></span><p class="sm" data-t="p2"></p></div>
-      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M16.1 12.2C16 15 13.4 17.2 10.8 16.9C8 16.6 5.9 13.9 6.2 11.1C6.5 8.4 9.3 6.6 12 7.1C14.4 7.5 15.9 9.4 15.8 11.8" style="transition-delay:1.8s"/></svg><p class="sm p3" data-t="p3"></p></div>
+      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M16.4 12.6C16.5 15.4 13.8 17.3 11 17C8.1 16.7 5.7 14.1 6.1 11.2C6.5 8.3 9.1 6.7 11.9 7C14.6 7.3 16.2 9.5 16 12.1" style="animation-delay:0.0s"/></svg><span class="cn" style="animation-delay:0.5s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C5 12 17 26 11 40C5 54 16 70 11.5 84C9 92 12 96 11 100"/></svg></span><p class="sm" data-t="p1b"></p></div>
+      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M15.9 11.3C16.3 14.1 14 17 11.2 16.9C8.3 16.8 6.1 14.4 6.3 11.6C6.5 8.7 8.9 6.8 11.7 7C14.3 7.2 16.3 9.3 16.1 12" style="animation-delay:0.9s"/></svg><span class="cn" style="animation-delay:1.4s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C17 10 5 28 11 44C16 58 6 72 11 86C13 92 9.5 97 11 100"/></svg></span><p class="sm" data-t="p1c"></p></div>
+      <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M16.1 12.2C16 15 13.4 17.2 10.8 16.9C8 16.6 5.9 13.9 6.2 11.1C6.5 8.4 9.3 6.6 12 7.1C14.4 7.5 15.9 9.4 15.8 11.8" style="transition-delay:1.8s"/></svg><p class="sm" data-t="p2"></p></div>
       </div>
       <div id="contact">
-        <p class="cl" data-t="cl"></p>
+        <p class="cl"><span data-t="cl"></span> <svg class="i ph" data-ph aria-hidden="true"><use href="#i-finger"/></svg></p>
         <div class="g3">
-          <a class="card" id="c-mail" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-mail"/></svg><span>Email</span></a>
+          <a class="card" id="c-mail" href="#" target="_blank" rel="noopener"><span class="sw"><svg class="i ml" aria-hidden="true"><use href="#i-mail"/></svg><svg class="i hd2" aria-hidden="true"><use href="#i-hand"/></svg></span><span>Email</span></a>
           <a class="card" href="https://www.linkedin.com/in/ignaciohc" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
-          <a class="card" id="c-cv" href="cv/Ignacio_Hernandez_CV_EN.pdf" download><svg class="i"><use href="#i-cv"/></svg><span>CV</span></a>
+          <a class="card dc" id="c-cv" href="cv/Ignacio_Hernandez_CV_EN.pdf" download><span class="sw"><svg class="i" aria-hidden="true"><use href="#i-cvf"/></svg><svg class="i ar" aria-hidden="true"><use href="#i-cva"/></svg></span><span>CV</span></a>
         </div>
       </div>
     </section>
@@ -251,10 +337,11 @@ body[data-view=gastos] #v-gastos{display:block}
       </div>
     </section>
   </main>
-  <footer class="ft"><span id="ck-t"></span><svg id="ck-n" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style="display:none"><g class="f"><path d="M8 9Q4 15 8 21M28 9Q32 15 28 21" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/><path d="M11 14.5h5M20 14.5h5" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/></g><text class="z" x="30" y="9">z</text><text class="z z2" x="34" y="6">Z</text></svg><svg id="ck-d" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style="display:none"><g class="f"><path d="M8 9Q4 15 8 21M28 9Q32 15 28 21" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/><g class="lk"><g class="bl"><circle cx="13.5" cy="14" r="1.7" fill="#94AEC6"/><circle cx="22.5" cy="14" r="1.7" fill="#94AEC6"/></g><path d="M15.5 19Q18 21.4 20.5 19" fill="none" stroke="#94AEC6" stroke-width="1.5" stroke-linecap="round"/></g></g></svg></footer>
+  <footer class="ft"><span id="ck-t"></span><svg id="ck-n" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style="display:none"><g class="f"><path d="M8 9Q4 15 8 21M28 9Q32 15 28 21" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/><path d="M11 14.5h5M20 14.5h5" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/></g><text class="z" x="30" y="9">z</text><text class="z z2" x="34" y="6">Z</text></svg><svg id="ck-d" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style="display:none"><g class="f"><path d="M8 9Q4 15 8 21M28 9Q32 15 28 21" fill="none" stroke="#94AEC6" stroke-width="1.6" stroke-linecap="round"/><g class="ey"><g class="bl"><circle cx="13.5" cy="14" r="1.7" fill="#94AEC6"/><circle cx="22.5" cy="14" r="1.7" fill="#94AEC6"/></g><path d="M15.5 19Q18 21.4 20.5 19" fill="none" stroke="#94AEC6" stroke-width="1.5" stroke-linecap="round"/></g></g></svg></footer>
 </div>
 
 <nav class="bb" aria-label="Main">
+  <span class="pl" aria-hidden="true"></span>
   <a href="#/" data-route="home"><svg class="i"><use href="#i-home"/></svg><span data-t="home">Home</span></a>
   <a href="#/projects" data-route="projects"><svg class="i"><use href="#i-rocket"/></svg><span data-t="projects">Projects</span></a>
   <a href="#/fun" data-route="fun"><svg class="i"><use href="#i-game"/></svg><span data-t="fun">Fun stuff</span></a>
@@ -270,22 +357,24 @@ body[data-view=gastos] #v-gastos{display:block}
     en:{home:'Home',projects:'Projects',fun:'Fun stuff',
     title:'Ignacio Hernández',
      h1:'I turn complex, unstructured operations into systems that work.',
-     p1:'I\'ve led operations at startups, including post-merger integration, managed a partner program and onboarding at Microsoft, and driven the remote restructuring of a family-owned agricultural business.',
-     p1b:'I enjoy finding where processes break down and redesigning them with the right systems and tools. I now use AI to document, prototype and automate solutions.',
-     p2:'I want to help small and medium-sized businesses improve their operations, starting with the problems that matter most.',
+     p1:'I’ve led operations at startups, including a post-acquisition integration, and managed partner onboarding and partner programs within the sales team at Microsoft. I’ve also worked remotely on restructuring a family-owned agricultural business.',
+     p1b:'I enjoy finding where processes go wrong and redesigning them with the right systems and tools to make things more efficient.',
+     p1c:'I now use AI to document, prototype and automate solutions.',
+     p2:'I want to help small and medium-sized businesses scale by improving the way they work and building better relationships with partners and customers to create a better experience.',
      p3:'Before investing time or money in an idea, I prefer to build a basic version and test it.',
-     ct:'Contact',lb2:'How I work',born:'I was born in Maracaibo and have been living in Madrid since 2015.',upd:'Updated Nov 26, 2026',cl:'You can find me or reach me here.',
+     ct:'Contact',lb2:'How I work',born:'Born in Maracaibo, living in Madrid since 2015.',upd:'Updated Dec 6, 2026',cl:'You can find me here',
      c1:'In construction',m1:'Used-car marketplace for Venezuela',d1:'A modern marketplace for used cars: vehicle information, price history and inspections by verified workshops.',
      c2:'Idea · Coming soon',m2:'AI consulting',d2:'Helps small and medium businesses optimize and automate their processes, and choose the best tools for their workflows.',
      psub:'Past, current and upcoming projects.',fsub:'Small things I build for fun.',q:'Venezuelan Capitals Quiz',qd:'Guess the capital of every Venezuelan state. Solo or two players, two difficulty levels. (In Spanish)',play:'Play',g:'Expense control template',gd:'Log expenses from your iPhone in seconds. A Google Sheets template with automatic summaries and charts. (Guide in Spanish)',dl:'Download',gp:'Log expenses from your iPhone in a few seconds, without opening Google Sheets. You tap a shortcut and the sheet does the rest: totals by category, monthly savings and charts.',gn:'Most of the setup is easier on a computer; only the iPhone shortcut, at the end, is done on your phone. Download the guide and the script, and open the Sheets template right from here (the link is also in the PDF guide).',b1:'Google Sheets template',b1d:'Read-only: make your own copy with File > Make a copy.',b1b:'Open',b2:'Setup guide (PDF · Spanish)',b2d:'Step by step, with screenshots.',b3:'Apps Script (.txt)',b3d:'Open it, copy everything and paste it into Apps Script, as the guide explains.',gback:'Fun stuff'},
     es:{home:'Inicio',projects:'Proyectos',fun:'Fun stuff',
     title:'Ignacio Hernández',
      h1:'Convierto operaciones complejas en sistemas que funcionan.',
-     p1:'He liderado operaciones en startups, incluida la integración tras una fusión. También gestioné un programa de partners y onboarding en Microsoft, e impulsé en remoto la reestructuración de una empresa agropecuaria familiar.',
-     p1b:'Me gusta encontrar dónde falla un proceso y rediseñarlo con los sistemas y herramientas adecuados. Ahora utilizo la IA para documentar, prototipar y automatizar soluciones.',
-     p2:'Quiero ayudar a pequeñas y medianas empresas a mejorar sus operaciones, empezando por los problemas que más impacto tienen.',
+     p1:'He liderado operaciones en startups, incluida una integración tras una adquisición, y gestionado el onboarding de partners y programas de partners dentro del equipo de ventas de Microsoft. También he trabajado en remoto en la reestructuración de una empresa agropecuaria familiar.',
+     p1b:'Me gusta encontrar dónde fallan los procesos y rediseñarlos con los sistemas y herramientas adecuados para hacerlos más eficientes.',
+     p1c:'Ahora utilizo la IA para documentar, crear prototipos y automatizar soluciones.',
+     p2:'Quiero ayudar a pequeñas y medianas empresas a escalar, mejorando su forma de trabajar y construyendo mejores relaciones con partners y clientes para ofrecer una mejor experiencia.',
      p3:'Antes de invertir tiempo o dinero en una idea, prefiero construir una versión básica y ponerla a prueba.',
-     ct:'Contacto',lb2:'Cómo trabajo',born:'Nací en Maracaibo y vivo en Madrid desde 2015.',upd:'Actualizado el 26 nov 2026',cl:'Encuéntrame o escríbeme aquí.',
+     ct:'Contacto',lb2:'Cómo trabajo',born:'Nací en Maracaibo y vivo en Madrid desde 2015.',upd:'Actualizado el 6 dic 2026',cl:'Encuéntrame aquí',
      c1:'En construcción',m1:'Marketplace de coches usados para Venezuela',d1:'Un marketplace moderno de coches usados: información del vehículo, historial de precios e inspecciones en talleres verificados.',
      c2:'Idea · Próximamente',m2:'Consultoría IA',d2:'Ayuda a pequeñas y medianas empresas a optimizar y automatizar sus procesos y a elegir las mejores herramientas para sus flujos de trabajo.',
      psub:'Proyectos pasados, actuales y futuros.',fsub:'Pequeñas cosas que construyo por diversión.',q:'Quiz de capitales de Venezuela',qd:'Adivina la capital de cada estado de Venezuela. Solo o en pareja, con dos niveles de dificultad.',play:'Jugar',g:'Plantilla de control de gastos',gd:'Registra gastos desde el iPhone en segundos. Plantilla de Google Sheets con resúmenes y gráficos automáticos.',dl:'Descargar',gp:'Registra gastos desde el iPhone en unos segundos, sin abrir Google Sheets. Tú tocas un atajo y la hoja hace el resto: sumas por categoría, ahorro del mes y gráficos.',gn:'Casi toda la configuración es más fácil desde un ordenador; solo el atajo del iPhone, al final, se hace desde el móvil. Descarga la guía y el script, y abre la plantilla de Sheets directamente desde aquí (el enlace también está en la guía en PDF).',b1:'Plantilla de Google Sheets',b1d:'Es de solo lectura: haz tu copia con Archivo > Hacer una copia.',b1b:'Abrir',b2:'Guía de configuración (PDF)',b2d:'Paso a paso, con capturas.',b3:'Script de Apps Script (.txt)',b3d:'Ábrelo, copia todo y pégalo en Apps Script, como explica la guía.',gback:'Fun stuff'}
@@ -310,6 +399,7 @@ body[data-view=gastos] #v-gastos{display:block}
       if(a.getAttribute('data-route')===cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.getAttribute('data-view')===r); });
+    syncPill();
   }
 
   function render(){
@@ -317,7 +407,7 @@ body[data-view=gastos] #v-gastos{display:block}
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t[el.getAttribute('data-t')]; });
-    document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang)); });
+    var sl=document.getElementById('sl'); sl.classList.toggle('es',lang==='es'); sl.setAttribute('aria-checked',String(lang==='es'));
     document.getElementById('c-cv').setAttribute('href','cv/Ignacio_Hernandez_CV_'+lang.toUpperCase()+'.pdf');
     clock();
   }
@@ -360,11 +450,6 @@ body[data-view=gastos] #v-gastos{display:block}
     });
   });
 
-  document.getElementById('cbtn').addEventListener('click', function(){
-    if(mq.matches){ setActive('home'); try{ history.replaceState(null,'',location.pathname); }catch(_){} }
-    setTimeout(function(){ document.getElementById('contact').scrollIntoView({behavior:mq.matches?'auto':'smooth', block:'start'}); }, mq.matches?30:0);
-  });
-
   // Email: abre Gmail con el destinatario, sin escribir la dirección en el HTML
   document.getElementById('c-mail').addEventListener('click', function(e){
     e.preventDefault();
@@ -372,13 +457,76 @@ body[data-view=gastos] #v-gastos{display:block}
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to), '_blank', 'noopener');
   });
 
-  document.querySelectorAll('[data-lang]').forEach(function(b){
-    b.addEventListener('click', function(){
-      lang = b.getAttribute('data-lang');
-      try{ localStorage.setItem('lang', lang); }catch(e){}
-      render();
+
+
+  function setLang(l){ lang=l; try{ localStorage.setItem('lang', lang); }catch(e){} render(); }
+
+  // Interruptor EN|ES: clic o arrastre
+  (function(){
+    var b=document.getElementById('sl'), kn=b.querySelector('.kn'), MAX=30, down=false, moved=false, sx=0, st=0, pid=null, sup=0;
+    b.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'&&e.button!==0) return; down=true; moved=false; sx=e.clientX; st=lang==='es'?MAX:0; pid=e.pointerId; });
+    b.addEventListener('pointermove',function(e){
+      if(!down) return; var dx=e.clientX-sx;
+      if(!moved){ if(Math.abs(dx)<4) return; moved=true; b.classList.add('drag'); try{ b.setPointerCapture(pid); }catch(_){} }
+      var x=Math.max(0,Math.min(MAX,st+dx)); kn.style.left=x+'px';
+      b.classList.toggle('pv-es',x>=MAX/2); b.classList.toggle('pv-en',x<MAX/2);
     });
-  });
+    function end(){
+      if(!down) return; down=false;
+      try{ b.releasePointerCapture(pid); }catch(_){}
+      if(!moved) return;
+      b.classList.remove('drag','pv-es','pv-en');
+      var to=(parseFloat(kn.style.left)||0)>=MAX/2?'es':'en';
+      kn.style.left=(to==='es'?MAX:0)+'px'; sup=Date.now()+400;
+      if(to!==lang) setLang(to);
+      setTimeout(function(){ kn.style.left=''; },380);
+    }
+    b.addEventListener('pointerup',end); b.addEventListener('pointercancel',end);
+    b.addEventListener('click',function(e){ if(e.isTrusted&&Date.now()<sup) return; setLang(lang==='es'?'en':'es'); });
+  })();
+
+  // Mano que señala la tarjeta bajo el ratón
+  (function(){
+    var h=document.querySelector('[data-ph]'); if(!h) return;
+    document.querySelectorAll('.g3 .card').forEach(function(c){
+      c.addEventListener('pointerenter',function(e){
+        if(e.pointerType!=='mouse') return;
+        var a=h.getBoundingClientRect(), r=c.getBoundingClientRect();
+        var dx=(r.left+r.width/2)-(a.left+a.width/2), dy=(r.top+r.height/2)-(a.top+a.height/2);
+        h.style.transform='rotate('+Math.round(180-Math.atan2(dx,Math.max(dy,8))*180/Math.PI)+'deg)';
+      });
+      c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') h.style.transform='rotate(180deg)'; });
+    });
+  })();
+
+  // Barra inferior móvil: pastilla arrastrable
+  var syncPill=function(){};
+  (function(){
+    var bb=document.querySelector('.bb'), pl=bb.querySelector('.pl'), ls=[].slice.call(bb.querySelectorAll('a'));
+    var down=false, moved=false, sx=0, pid=null, sup=0, hot=null;
+    function put(a){ pl.style.left=a.offsetLeft+'px'; pl.style.width=a.offsetWidth+'px'; }
+    syncPill=function(){ if(!bb.offsetWidth) return; put(bb.querySelector('a[aria-current=page]')||ls[0]); };
+    function near(x){ var r=bb.getBoundingClientRect(),best=ls[0],d=1e9; ls.forEach(function(a){ var q=a.getBoundingClientRect(),c=q.left+q.width/2-r.left; if(Math.abs(c-x)<d){d=Math.abs(c-x);best=a;} }); return best; }
+    bb.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    bb.addEventListener('pointerdown',function(e){ down=true; moved=false; sx=e.clientX; pid=e.pointerId; });
+    bb.addEventListener('pointermove',function(e){
+      if(!down) return;
+      if(!moved){ if(Math.abs(e.clientX-sx)<6) return; moved=true; bb.classList.add('drag'); try{ bb.setPointerCapture(pid); }catch(_){} }
+      var r=bb.getBoundingClientRect(), w=ls[0].offsetWidth, x=e.clientX-r.left-w/2;
+      x=Math.max(4,Math.min(bb.offsetWidth-4-w,x)); pl.style.left=x+'px'; pl.style.width=w+'px';
+      var n=near(e.clientX-r.left); if(n!==hot){ if(hot) hot.classList.remove('hot'); hot=n; n.classList.add('hot'); }
+    });
+    function end(e){
+      if(!down) return; down=false;
+      try{ bb.releasePointerCapture(pid); }catch(_){}
+      if(!moved) return;
+      bb.classList.remove('drag'); var t=hot||near(e.clientX-bb.getBoundingClientRect().left);
+      if(hot) hot.classList.remove('hot'); hot=null; sup=Date.now()+400; put(t); t.click();
+    }
+    bb.addEventListener('pointerup',end); bb.addEventListener('pointercancel',end);
+    bb.addEventListener('click',function(e){ if(e.isTrusted&&Date.now()<sup){ e.preventDefault(); e.stopPropagation(); } },true);
+    window.addEventListener('resize',syncPill);
+  })();
 
   window.addEventListener('scroll', spy, {passive:true});
   window.addEventListener('hashchange', function(){ goTo(hashRoute()); });
