@@ -159,6 +159,8 @@ body[data-view=gastos] #v-gastos{display:block}
 }
 
 /* ===== v2 · 6 dic 2026 ===== */
+.chip{font-weight:500;border:1px solid #4A6380;border-radius:4px;padding:1px 8px;background:transparent;color:var(--mu)}
+.pill{gap:6px}
 #v-projects .tt,#v-fun .tt{color:var(--tx)}
 .who{font-family:var(--fh);font-weight:600}
 .t1,.st,.tt,.sm,.d,.upd,.cl,.pill,.chip{font-family:Inter,system-ui,sans-serif}
@@ -214,7 +216,7 @@ body[data-view=gastos] #v-gastos{display:block}
   .pc{padding:24px;gap:12px;border-radius:12px}
   .tt{font-size:18px;line-height:1.25}
   .d{font-size:16px}
-  .pill{font-size:16px}
+  .pill{font-size:16px;padding:7px 14px}
 }
 @media(max-width:640px){
   .who{font-size:18px}
@@ -225,7 +227,7 @@ body[data-view=gastos] #v-gastos{display:block}
   .sm,#v-home .sm,#v-gastos .sm{font-size:14px}
   .tt{font-size:16px;line-height:1.25}
   .d{font-size:14px}
-  .pill{font-size:14px}
+  .pill{font-size:14px;padding:6px 13px}
   .pc,.pc.soon{border-radius:16px;padding:14px 16px;gap:6px}
   .cl{font-size:14px;margin-top:20px}
   .sl{margin-left:0}
@@ -308,8 +310,8 @@ body[data-view=gastos] #v-gastos{display:block}
       <h2 class="st" data-t="projects">Projects</h2>
       <p class="sm" data-t="psub"></p>
       <div class="pj">
-        <article class="pc"><span class="chip" data-t="c1"></span><h3 class="tt" data-t="m1"></h3><p class="d" data-t="d1"></p></article>
-        <article class="pc soon"><span class="chip" data-t="c2"></span><h3 class="tt" data-t="m2"></h3><p class="d" data-t="d2"></p></article>
+        <article class="pc"><h3 class="tt" data-t="m1"></h3><p class="d" data-t="d1"></p><span class="chip" data-t="c1"></span></article>
+        <article class="pc soon"><h3 class="tt" data-t="m2"></h3><p class="d" data-t="d2"></p><span class="chip" data-t="c2"></span></article>
       </div>
     </section>
 
