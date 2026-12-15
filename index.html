@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -252,6 +254,55 @@ body[data-view=gastos] #v-gastos{display:block}
 @media(max-width:640px){.bb .pl{display:block}}
 @media(prefers-reduced-motion:reduce){.ph{transition:none}.card:hover .sw .hd2,.card:active .sw .hd2,.card.dc:hover .sw .ar,.card.dc:active .sw .ar{animation:none}.fx.in .cn{animation:none;clip-path:none}.sl .kn{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.f,.bl,.lk,.z{animation:none!important}.z{opacity:.8}.dr{stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* ===== v3 · 15 dic 2026 ===== */
+.who{font-family:Inter,system-ui,sans-serif;font-weight:600}
+.fx .fi,.fx .fi:first-child{margin-top:18px}
+.ft{font-size:14px}
+.pr{display:grid;grid-template-columns:210px minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:10px 8px;border-radius:6px;position:relative;color:var(--tx);text-align:left;width:100%}
+a.pr{cursor:pointer}
+div.pr{cursor:default}
+.pr:hover{background:var(--cd)}
+.pn{font-family:Inter,system-ui,sans-serif;font-weight:500;color:var(--tx);font-size:14px}
+.pd{font-size:13px;color:var(--mu);line-height:1.5}
+.ax{color:var(--mu);margin-left:6px}
+.pr .chip{align-self:center;justify-self:end;white-space:nowrap;font-size:10px;padding:1px 7px}
+.ptb{margin-top:22px;border-top:1px solid var(--ln);padding:8px 0}
+.pvc{position:fixed;left:0;top:0;width:168px;height:116px;pointer-events:none;z-index:20;opacity:0;transform:translate3d(-999px,-999px,0);transition:opacity .16s;border-radius:10px;overflow:hidden;background:var(--sb);border:1px solid var(--ln);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.pvc.on{opacity:1}
+.pvi{position:absolute;inset:0;opacity:0;transition:opacity .16s;background:var(--cd)}
+.pvi.on{opacity:1}
+.pvi .mk{height:calc(100% - 25px);min-height:0}
+.pfb{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid var(--ln)}
+.pfb i{width:6px;height:6px;border-radius:50%;background:var(--ln);display:block}
+.pfc{padding:10px}
+.bx{height:7px;border-radius:3px;background:var(--ln);margin:5px 0}
+.mk{display:grid;grid-template-columns:56px 1fr;min-height:96px}
+.mk>div:first-child{border-right:1px solid var(--ln);padding:8px;display:flex;flex-direction:column;gap:6px}
+.mk>div:first-child i{height:7px;border-radius:3px;background:var(--ln);display:block}
+.mk>div:last-child{padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-content:start}
+.mk>div:last-child i{height:26px;border-radius:6px;background:var(--ln);display:block}
+.mk>div:last-child i.w{grid-column:span 3;height:34px}
+@media(min-width:641px){
+  .t1{margin-top:14px}
+  #v-fun{padding-top:0}
+}
+@media(max-width:640px){
+  .who{font-size:18px;margin-top:48px}
+  .t1{margin-top:12px}
+  .fx .fi,.fx .fi:first-child{margin-top:14px}
+  .ft{font-size:12px}
+  .ptb{margin-top:20px;border-bottom:1px solid var(--ln);padding:0}
+  .pr{grid-template-columns:minmax(0,1fr);row-gap:2px;align-items:start;padding:14px 12px;margin:0 -12px;width:calc(100% + 24px);border-radius:12px;-webkit-tap-highlight-color:transparent}
+  .pr+.pr::before{content:'';position:absolute;top:0;left:12px;right:12px;height:1px;background:var(--ln)}
+  .pr:hover{background:none}
+  a.pr:active{background:var(--cd)}
+  .pn{font-size:13px}
+  .pd{font-size:12px}
+  .pr .chip{order:3;align-self:start;justify-self:start;margin-top:8px}
+  .pvc{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pvc{transition:none}}
 </style>
 </head>
 <body>
@@ -290,7 +341,6 @@ body[data-view=gastos] #v-gastos{display:block}
       <h1 class="t1" data-t="h1"></h1>
       <p class="sm" data-t="born"></p>
       <p class="sm p1" data-t="p1"></p>
-      <h2 class="lb" data-t="lb2"></h2>
       <div class="fx">
       <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M16.4 12.6C16.5 15.4 13.8 17.3 11 17C8.1 16.7 5.7 14.1 6.1 11.2C6.5 8.3 9.1 6.7 11.9 7C14.6 7.3 16.2 9.5 16 12.1" style="animation-delay:0.0s"/></svg><span class="cn" style="animation-delay:0.5s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C5 12 17 26 11 40C5 54 16 70 11.5 84C9 92 12 96 11 100"/></svg></span><p class="sm" data-t="p1b"></p></div>
       <div class="fi"><svg class="nd" viewBox="0 0 22 22" aria-hidden="true"><path class="dr" pathLength="1" d="M15.9 11.3C16.3 14.1 14 17 11.2 16.9C8.3 16.8 6.1 14.4 6.3 11.6C6.5 8.7 8.9 6.8 11.7 7C14.3 7.2 16.3 9.3 16.1 12" style="animation-delay:0.9s"/></svg><span class="cn" style="animation-delay:1.4s"><svg viewBox="0 0 22 100" preserveAspectRatio="none" aria-hidden="true"><path class="dr" d="M11 0C17 10 5 28 11 44C16 58 6 72 11 86C13 92 9.5 97 11 100"/></svg></span><p class="sm" data-t="p1c"></p></div>
@@ -310,9 +360,10 @@ body[data-view=gastos] #v-gastos{display:block}
       <div class="dv" aria-hidden="true"></div>
       <h2 class="st" data-t="projects">Projects</h2>
       <p class="sm" data-t="psub"></p>
-      <div class="pj">
-        <article class="pc"><h3 class="tt" data-t="m1"></h3><p class="d" data-t="d1"></p><span class="chip" data-t="c1"></span></article>
-        <article class="pc soon"><h3 class="tt" data-t="m2"></h3><p class="d" data-t="d2"></p><span class="chip" data-t="c2"></span></article>
+      <div class="ptb">
+        <div class="pr" data-pv="0"><span class="pn"><span data-t="pn1"></span></span><span class="pd" data-t="pd1"></span><span class="chip" data-t="pc1"></span></div>
+        <a class="pr" data-pv="1" href="https://crconsultsc.com" target="_blank" rel="noopener"><span class="pn"><span data-t="pn2"></span><span class="ax" aria-hidden="true">→</span></span><span class="pd" data-t="pd2"></span></a>
+        <div class="pr" data-pv="2"><span class="pn"><span data-t="pn3"></span></span><span class="pd" data-t="pd3"></span><span class="chip" data-t="pc3"></span></div>
       </div>
     </section>
 
@@ -356,6 +407,8 @@ body[data-view=gastos] #v-gastos{display:block}
   <a href="#/fun" data-route="fun"><svg class="i"><use href="#i-game"/></svg><span data-t="fun">Fun stuff</span></a>
 </nav>
 
+<div class="pvc" aria-hidden="true"><div class="pvi" data-i="0"><div class="pfb"><i></i><i></i><i></i></div><div class="pfc"><div class="bx" style="width:80%"></div><div class="bx" style="width:55%"></div><div class="bx" style="width:68%"></div></div></div><div class="pvi" data-i="1"><div class="pfc"><div class="bx" style="width:90%"></div><div class="bx" style="width:75%"></div><div class="bx" style="width:82%"></div><div class="bx" style="width:40%"></div></div></div><div class="pvi" data-i="2"><div class="pfb"><i></i><i></i><i></i></div><div class="mk"><div><i></i><i></i><i></i><i></i></div><div><i class="w"></i><i></i><i></i><i></i></div></div></div></div>
+
 <script>
 (function(){
   // === EDITA ESTO: tu email, partido en dos para no dejarlo en claro en el HTML ===
@@ -371,9 +424,8 @@ body[data-view=gastos] #v-gastos{display:block}
      p1c:'I now use AI to document, prototype and automate solutions.',
      p2:'I want to help small and medium-sized businesses scale by improving the way they work and building better relationships with partners and customers to create a better experience.',
      p3:'Before investing time or money in an idea, I prefer to build a basic version and test it.',
-     ct:'Contact',lb2:'How I work',born:'Born in Maracaibo, living in Madrid since 2015.',upd:'Updated Dec 6, 2026',cl:'You can find me here',
-     c1:'In construction',m1:'Used-car marketplace for Venezuela',d1:'A modern marketplace for used cars: vehicle information, price history and inspections by verified workshops.',
-     c2:'Coming soon',m2:'Consulting',d2:'Helps small and medium businesses optimize and automate their processes, and choose the best tools for their workflows.',
+     ct:'Contact',born:'Born in Maracaibo, living in Madrid since 2015.',upd:'',cl:'You can find me here',
+     pn1:'Garaje',pd1:'Marketplace to buy and sell cars in Venezuela, with verified workshops.',pc1:'in construction',pn2:'Consulting',pd2:'Processes, legal, company digitalization, etc.',pn3:'Operations platform',pd3:'Prototype based on my work at WifiAway / Boltia. An interactive mockup you can try.',pc3:'coming soon',
      psub:'Past, current and upcoming projects.',fsub:'Small things I build for fun.',q:'Venezuelan Capitals Quiz',qd:'Guess the capital of every Venezuelan state. Solo or two players, two difficulty levels. (In Spanish)',play:'Play',g:'Expense control template',gd:'Log expenses from your iPhone in seconds. A Google Sheets template with automatic summaries and charts. (Guide in Spanish)',dl:'Download',gp:'Log expenses from your iPhone in a few seconds, without opening Google Sheets. You tap a shortcut and the sheet does the rest: totals by category, monthly savings and charts.',gn:'Most of the setup is easier on a computer; only the iPhone shortcut, at the end, is done on your phone. Download the guide and the script, and open the Sheets template right from here (the link is also in the PDF guide).',b1:'Google Sheets template',b1d:'Read-only: make your own copy with File > Make a copy.',b1b:'Open',b2:'Setup guide (PDF · Spanish)',b2d:'Step by step, with screenshots.',b3:'Apps Script (.txt)',b3d:'Open it, copy everything and paste it into Apps Script, as the guide explains.',gback:'Fun stuff'},
     es:{home:'Inicio',projects:'Proyectos',fun:'Fun stuff',
     title:'Ignacio Hernández',
@@ -383,9 +435,8 @@ body[data-view=gastos] #v-gastos{display:block}
      p1c:'Ahora utilizo la IA para documentar, crear prototipos y automatizar soluciones.',
      p2:'Quiero ayudar a pequeñas y medianas empresas a escalar, mejorando su forma de trabajar y construyendo mejores relaciones con partners y clientes para ofrecer una mejor experiencia.',
      p3:'Antes de invertir tiempo o dinero en una idea, prefiero construir una versión básica y ponerla a prueba.',
-     ct:'Contacto',lb2:'Cómo trabajo',born:'Nací en Maracaibo y vivo en Madrid desde 2015.',upd:'Actualizado el 6 dic 2026',cl:'Me puedes encontrar aquí',
-     c1:'En construcción',m1:'Marketplace de coches usados para Venezuela',d1:'Un marketplace moderno de coches usados: información del vehículo, historial de precios e inspecciones en talleres verificados.',
-     c2:'Próximamente',m2:'Consultoría',d2:'Ayuda a pequeñas y medianas empresas a optimizar y automatizar sus procesos y a elegir las mejores herramientas para sus flujos de trabajo.',
+     ct:'Contacto',born:'Nací en Maracaibo y vivo en Madrid desde 2015.',upd:'',cl:'Me puedes encontrar aquí',
+     pn1:'Garaje',pd1:'Marketplace para comprar y vender coches en Venezuela, con talleres verificados.',pc1:'en construcción',pn2:'Consultoría',pd2:'Procesos, legal, digitalización de empresas, etc.',pn3:'Plataforma de operaciones',pd3:'Prototipo basado en mi trabajo en WifiAway / Boltia. Una maqueta interactiva que puedes tocar.',pc3:'próximamente',
      psub:'Proyectos pasados, actuales y futuros.',fsub:'Pequeñas cosas que construyo por diversión.',q:'Quiz de capitales de Venezuela',qd:'Adivina la capital de cada estado de Venezuela. Solo o en pareja, con dos niveles de dificultad.',play:'Jugar',g:'Plantilla de control de gastos',gd:'Registra gastos desde el iPhone en segundos. Plantilla de Google Sheets con resúmenes y gráficos automáticos.',dl:'Descargar',gp:'Registra gastos desde el iPhone en unos segundos, sin abrir Google Sheets. Tú tocas un atajo y la hoja hace el resto: sumas por categoría, ahorro del mes y gráficos.',gn:'Casi toda la configuración es más fácil desde un ordenador; solo el atajo del iPhone, al final, se hace desde el móvil. Descarga la guía y el script, y abre la plantilla de Sheets directamente desde aquí (el enlace también está en la guía en PDF).',b1:'Plantilla de Google Sheets',b1d:'Es de solo lectura: haz tu copia con Archivo > Hacer una copia.',b1b:'Abrir',b2:'Guía de configuración (PDF)',b2d:'Paso a paso, con capturas.',b3:'Script de Apps Script (.txt)',b3d:'Ábrelo, copia todo y pégalo en Apps Script, como explica la guía.',gback:'Fun stuff'}
   };
 
@@ -411,11 +462,22 @@ body[data-view=gastos] #v-gastos{display:block}
     syncPill();
   }
 
+  // Fecha de última actualización: Jekyll (GitHub Pages) la rellena en cada build/push. Si no hay build, usa la fecha fija.
+  var BUILD = '{{ site.time | date: "%Y-%m-%d" }}';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(BUILD)) BUILD = '2026-12-15';
+  function fmtUpd(){
+    var p = BUILD.split('-'), y = p[0], m = +p[1] - 1, d = +p[2];
+    var en = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var es = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    return lang==='es' ? 'Actualizado el '+d+' '+es[m]+' '+y : 'Updated '+en[m]+' '+d+', '+y;
+  }
+
   function render(){
     var t = T[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t[el.getAttribute('data-t')]; });
+    document.querySelector('.upd').textContent = fmtUpd();
     var sl=document.getElementById('sl'); sl.classList.toggle('es',lang==='es'); sl.setAttribute('aria-checked',String(lang==='es'));
     document.getElementById('c-cv').setAttribute('href','cv/Ignacio_Hernandez_CV_'+lang.toUpperCase()+'.pdf');
     clock();
@@ -554,6 +616,43 @@ body[data-view=gastos] #v-gastos{display:block}
   var first = hashRoute();
   setActive(first);
   if(!mq.matches && first!=='home'){ setTimeout(function(){ goTo(first); }, 50); } else { spy(); }
+})();
+</script>
+<script>
+(function(){
+  var card = document.querySelector('.pvc'); if(!card) return;
+  var st = {x:0,y:0,tx:0,ty:0,vx:0,run:false,vis:false,ht:0};
+  function loop(){
+    var px = st.x;
+    st.x += (st.tx - st.x) * 0.16; st.y += (st.ty - st.y) * 0.16;
+    st.vx += ((st.x - px) - st.vx) * 0.3;
+    var rot = Math.max(-9, Math.min(9, st.vx * 1.1));
+    card.style.transform = 'translate3d('+st.x.toFixed(1)+'px,'+st.y.toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+(st.vis?1:0.94)+')';
+    if(st.vis || Math.abs(st.tx-st.x)>0.5 || Math.abs(st.ty-st.y)>0.5) requestAnimationFrame(loop); else st.run = false;
+  }
+  function start(){ if(!st.run){ st.run = true; requestAnimationFrame(loop); } }
+  function place(e){ st.tx = e.clientX + 22; st.ty = e.clientY - 58; }
+  function hide(){ clearTimeout(st.ht); st.vis = false; card.classList.remove('on'); start(); }
+  document.addEventListener('pointermove', function(e){ if(st.vis && !(e.target.closest && e.target.closest('.pr[data-pv]'))) hide(); }, true);
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  window.addEventListener('scroll', hide, true);
+  document.querySelectorAll('.pr[data-pv]').forEach(function(r){
+    r.addEventListener('pointerenter', function(e){
+      if(e.pointerType !== 'mouse') return;
+      clearTimeout(st.ht); place(e);
+      if(!st.vis){ st.x = st.tx; st.y = st.ty; }
+      st.vis = true; card.classList.add('on');
+      card.querySelectorAll('.pvi').forEach(function(el){ el.classList.toggle('on', el.dataset.i === r.dataset.pv); });
+      start();
+    });
+    r.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse'){ place(e); start(); } });
+    r.addEventListener('pointerleave', function(e){
+      if(e.pointerType !== 'mouse') return;
+      clearTimeout(st.ht);
+      st.ht = setTimeout(function(){ st.vis = false; card.classList.remove('on'); start(); }, 90);
+    });
+  });
 })();
 </script>
 </body>
