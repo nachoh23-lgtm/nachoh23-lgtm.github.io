@@ -75,16 +75,24 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px;max-width:720px}
 .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:16px;border:1px solid var(--ln);border-radius:8px;font-weight:500;font-size:15px;color:var(--tx);transition:background .15s,color .15s,border-color .15s}
 .card svg.i{font-size:24px}
-.card:hover,.pill:hover{background:var(--hb);border-color:var(--hb);color:var(--hf)}
+.card:hover{background:var(--hb);border-color:var(--hb);color:var(--hf)}
 
-.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:40px}
 .st+.sm+.pj{margin-top:40px}
-.pc{background:var(--cd);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pc{background:var(--cd);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .pc.soon{background:transparent;border:1.5px dashed var(--hd)}
 .chip{align-self:flex-start;font-size:12px;font-weight:600;border:1.5px solid var(--hd);border-radius:99px;padding:1px 10px;color:var(--hd)}
 .tt{font-family:var(--fh);font-weight:600;font-size:21px;line-height:1.25;color:var(--hd)}
 .d{font-size:15px;line-height:1.65}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--hd);border-radius:99px;font-weight:600;font-size:14px;color:var(--hd);transition:background .15s,color .15s,border-color .15s;margin-top:8px;align-self:flex-start}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:var(--hd);color:var(--sb);border:0;border-radius:8px;font-weight:600;font-size:12.5px;line-height:1.2;margin-top:auto;align-self:flex-start;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s ease,box-shadow .12s ease,filter .15s}
+.pill:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.pill:hover .i{animation:pk .45s ease-in-out}
+.pill.dlp:hover .i{animation:pd .5s ease-in-out}
+@keyframes pk{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}75%{transform:translateX(-1px)}}
+@keyframes pd{0%,100%{transform:translateY(0)}40%{transform:translateY(3px)}70%{transform:translateY(-1px)}}
+.pill:active{transform:translateY(1px);filter:none;box-shadow:0 1px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.pill:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pill,.pill .i{transition:none}.pill:hover .i,.pill.dlp:hover .i{animation:none}}
 
 #v-gastos{display:none;padding:clamp(56px,8vw,96px) 0 clamp(56px,7vw,80px)}
 body[data-view=gastos] .view{display:none}
@@ -151,7 +159,7 @@ body[data-view=gastos] #v-gastos{display:block}
   .card svg.i{font-size:22px}
   .pj{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
   .pc,.pc.soon{border-radius:20px;padding:18px}
-  .card:active,.pill:active{background:var(--hb);color:var(--hf)}
+  .card:active{background:var(--hb);color:var(--hf)}
   .bb{display:flex;gap:4px;background:rgba(27,51,80,.10);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);border:1px solid rgba(231,240,249,.13);border-radius:99px;padding:5px;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));max-width:480px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.13)}
   .bb a{text-shadow:0 1px 8px rgba(8,20,34,.7);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:500;color:var(--tx);padding:6px 8px;border-radius:99px;min-height:48px}
   .ft{margin-top:4px}
@@ -162,7 +170,7 @@ body[data-view=gastos] #v-gastos{display:block}
 
 /* ===== v2 · 6 dic 2026 ===== */
 .chip{font-weight:500;border:1px solid #4A6380;border-radius:4px;padding:1px 8px;background:transparent;color:var(--mu)}
-.pill{gap:6px}
+.pill{gap:5px}
 #v-projects .tt,#v-fun .tt{color:var(--tx)}
 .who{font-family:var(--fh);font-weight:600}
 .t1,.st,.tt,.sm,.d,.upd,.cl,.pill,.chip{font-family:Inter,system-ui,sans-serif}
@@ -213,12 +221,11 @@ body[data-view=gastos] #v-gastos{display:block}
   .st{font-size:20px;line-height:1.1}
   .sm,#v-home .sm,#v-gastos .sm{font-size:15px}
   #v-projects .sm,#v-fun .sm{margin-top:10px}
-  .st+.sm+.pj,.pj{margin-top:22px}
-  .pj{gap:16px}
-  .pc{padding:24px;gap:12px;border-radius:12px}
+  .st+.sm+.pj,.pj{margin-top:18px}
+  .pj{gap:12px}
+  .pc{padding:18px 20px;gap:8px;border-radius:12px}
   .tt{font-size:15px;line-height:1.25}
   .d{font-size:13px}
-  .pill{font-size:15px;padding:4px 11px}
   .cl{font-size:15px}
 }
 @media(max-width:640px){
@@ -230,8 +237,8 @@ body[data-view=gastos] #v-gastos{display:block}
   .sm,#v-home .sm,#v-gastos .sm{font-size:13px}
   .tt{font-size:13px;line-height:1.25}
   .d{font-size:12px}
-  .pill{font-size:13px;padding:3px 10px}
-  .pc,.pc.soon{border-radius:16px;padding:14px 16px;gap:6px}
+  .pill{font-size:12px;padding:5px 10px}
+  .pc,.pc.soon{border-radius:16px;padding:12px 14px;gap:5px}
   .cl{font-size:13px;margin-top:20px}
   .sl{margin-left:0}
   .g3{gap:8px;margin-top:12px;max-width:none}
@@ -374,14 +381,19 @@ div.pr{cursor:default}
       <p class="sm" data-t="fsub"></p>
       <div class="pj">
         <article class="pc">
+          <h3 class="tt" data-t="g"></h3>
+          <p class="d" data-t="gd"></p>
+          <a class="pill dlp" href="#/gastos" data-route-link="gastos"><span data-t="dl">Download</span><svg class="i"><use href="#i-dl"/></svg></a>
+        </article>
+        <article class="pc">
           <h3 class="tt" data-t="q"></h3>
           <p class="d" data-t="qd"></p>
           <a class="pill" href="https://nachoh23-lgtm.github.io/capitales-venezuela/" target="_blank" rel="noopener"><span data-t="play">Play</span><svg class="i"><use href="#i-out"/></svg></a>
         </article>
         <article class="pc">
-          <h3 class="tt" data-t="g"></h3>
-          <p class="d" data-t="gd"></p>
-          <a class="pill" href="#/gastos" data-route-link="gastos"><span data-t="dl">Download</span><svg class="i"><use href="#i-dl"/></svg></a>
+          <h3 class="tt" data-t="q2"></h3>
+          <p class="d" data-t="qd2"></p>
+          <a class="pill" href="https://ignaciohc.com/provincias-espana/" target="_blank" rel="noopener"><span data-t="play">Play</span><svg class="i"><use href="#i-out"/></svg></a>
         </article>
       </div>
     </section>
@@ -393,8 +405,8 @@ div.pr{cursor:default}
       <p class="sm gn" data-t="gn"></p>
       <div class="dl">
         <div class="dr2"><div><h3 class="tt" data-t="b1"></h3><p class="d" data-t="b1d"></p></div><a class="pill" href="https://docs.google.com/spreadsheets/d/1zaItTghgium-N2w3-ph1-tchEsZkKnMX8ikqJkGmRPc/edit?gid=0#gid=0" target="_blank" rel="noopener"><span data-t="b1b"></span><svg class="i"><use href="#i-out"/></svg></a></div>
-        <div class="dr2"><div><h3 class="tt" data-t="b2"></h3><p class="d" data-t="b2d"></p></div><a class="pill" href="downloads/Plantilla_Control_de_Gastos.pdf" download="Plantilla_Control_de_Gastos.pdf"><span data-t="dl"></span><svg class="i"><use href="#i-dl"/></svg></a></div>
-        <div class="dr2"><div><h3 class="tt" data-t="b3"></h3><p class="d" data-t="b3d"></p></div><a class="pill" href="downloads/script-gastos-ES.txt" download="script-gastos-ES.txt"><span data-t="dl"></span><svg class="i"><use href="#i-dl"/></svg></a></div>
+        <div class="dr2"><div><h3 class="tt" data-t="b2"></h3><p class="d" data-t="b2d"></p></div><a class="pill dlp" href="downloads/Plantilla_Control_de_Gastos.pdf" download="Plantilla_Control_de_Gastos.pdf"><span data-t="dl"></span><svg class="i"><use href="#i-dl"/></svg></a></div>
+        <div class="dr2"><div><h3 class="tt" data-t="b3"></h3><p class="d" data-t="b3d"></p></div><a class="pill dlp" href="downloads/script-gastos-ES.txt" download="script-gastos-ES.txt"><span data-t="dl"></span><svg class="i"><use href="#i-dl"/></svg></a></div>
       </div>
     </section>
   </main>
@@ -408,7 +420,7 @@ div.pr{cursor:default}
   <a href="#/fun" data-route="fun"><svg class="i"><use href="#i-game"/></svg><span data-t="fun">Fun stuff</span></a>
 </nav>
 
-<div class="pvc" aria-hidden="true"><div class="pvi" data-i="0"><div class="pfb"><i></i><i></i><i></i></div><div class="pfc"><div class="bx" style="width:80%"></div><div class="bx" style="width:55%"></div><div class="bx" style="width:68%"></div></div></div><div class="pvi" data-i="1"><img src="img/cr-preview.webp" alt="" width="168" height="116"></div><div class="pvi" data-i="2"><div class="pfb"><i></i><i></i><i></i></div><div class="mk"><div><i></i><i></i><i></i><i></i></div><div><i class="w"></i><i></i><i></i><i></i></div></div></div></div>
+<div class="pvc" aria-hidden="true"><div class="pvi" data-i="0"><img src="img/market-preview.webp" alt="" width="168" height="116"></div><div class="pvi" data-i="1"><img src="img/cr-preview.webp" alt="" width="168" height="116"></div><div class="pvi" data-i="2"><div class="pfb"><i></i><i></i><i></i></div><div class="mk"><div><i></i><i></i><i></i><i></i></div><div><i class="w"></i><i></i><i></i><i></i></div></div></div></div>
 
 <script>
 (function(){
@@ -427,7 +439,7 @@ div.pr{cursor:default}
      p3:'Before investing time or money in an idea, I prefer to build a basic version and test it.',
      ct:'Contact',born:'Born in Maracaibo, living in Madrid since 2015.',upd:'',cl:'You can find me here',
      pn1:'MarketCar',pd1:'Marketplace to buy and sell cars in Venezuela, with verified workshops.',pc1:'coming soon',pn2:'CR Consultores',pd2:'Processes, legal, company digitalization, etc.',pn3:'Operations platform',pd3:'Prototype based on my work at WifiAway / Boltia. An interactive mockup you can try.',pc3:'coming soon',
-     psub:'Past, current and upcoming projects.',fsub:'Small things I build for fun.',q:'Venezuelan Capitals Quiz',qd:'Guess the capital of every Venezuelan state. Solo or two players, two difficulty levels. (In Spanish)',play:'Play',g:'Expense control template',gd:'Log expenses from your iPhone in seconds. A Google Sheets template with automatic summaries and charts. (Guide in Spanish)',dl:'Download',gp:'Log expenses from your iPhone in a few seconds, without opening Google Sheets. You tap a shortcut and the sheet does the rest: totals by category, monthly savings and charts.',gn:'Most of the setup is easier on a computer; only the iPhone shortcut, at the end, is done on your phone. Download the guide and the script, and open the Sheets template right from here (the link is also in the PDF guide).',b1:'Google Sheets template',b1d:'Read-only: make your own copy with File > Make a copy.',b1b:'Open',b2:'Setup guide (PDF · Spanish)',b2d:'Step by step, with screenshots.',b3:'Apps Script (.txt)',b3d:'Open it, copy everything and paste it into Apps Script, as the guide explains.',gback:'Fun stuff'},
+     psub:'Past, current and upcoming projects.',fsub:'Small things I build for fun.',q:'Venezuelan Capitals Quiz',qd:'Guess the capital of every Venezuelan state. Solo or two players, two difficulty levels. (In Spanish)',q2:'Spain Provinces Quiz',qd2:'Match each of Spain’s 50 provinces with its autonomous community. Rounds of 10 or all 50, plus a mode to review your mistakes. (In Spanish)',play:'Play',g:'Expense control template',gd:'Log expenses from your iPhone in seconds. A Google Sheets template with automatic summaries and charts. (Guide in Spanish)',dl:'Download',gp:'Log expenses from your iPhone in a few seconds, without opening Google Sheets. You tap a shortcut and the sheet does the rest: totals by category, monthly savings and charts.',gn:'Most of the setup is easier on a computer; only the iPhone shortcut, at the end, is done on your phone. Download the guide and the script, and open the Sheets template right from here (the link is also in the PDF guide).',b1:'Google Sheets template',b1d:'Read-only: make your own copy with File > Make a copy.',b1b:'Open',b2:'Setup guide (PDF · Spanish)',b2d:'Step by step, with screenshots.',b3:'Apps Script (.txt)',b3d:'Open it, copy everything and paste it into Apps Script, as the guide explains.',gback:'Fun stuff'},
     es:{home:'Inicio',projects:'Proyectos',fun:'Fun stuff',
     title:'Ignacio Hernández',
      h1:'Convierto operaciones complejas en sistemas que funcionan.',
@@ -438,7 +450,7 @@ div.pr{cursor:default}
      p3:'Antes de invertir tiempo o dinero en una idea, prefiero construir una versión básica y ponerla a prueba.',
      ct:'Contacto',born:'Nací en Maracaibo y vivo en Madrid desde 2015.',upd:'',cl:'Me puedes encontrar aquí',
      pn1:'MarketCar',pd1:'Marketplace para comprar y vender coches en Venezuela, con talleres verificados.',pc1:'próximamente',pn2:'CR Consultores',pd2:'Procesos, legal, digitalización de empresas, etc.',pn3:'Plataforma de operaciones',pd3:'Prototipo basado en mi trabajo en WifiAway / Boltia. Una maqueta interactiva que puedes tocar.',pc3:'próximamente',
-     psub:'Proyectos pasados, actuales y futuros.',fsub:'Pequeñas cosas que hago por diversión.',q:'Quiz de capitales de Venezuela',qd:'Adivina la capital de cada estado de Venezuela. Solo o en pareja, con dos niveles de dificultad.',play:'Jugar',g:'Plantilla de control de gastos',gd:'Registra gastos desde el iPhone en segundos. Plantilla de Google Sheets con resúmenes y gráficos automáticos.',dl:'Descargar',gp:'Registra gastos desde el iPhone en unos segundos, sin abrir Google Sheets. Tú tocas un atajo y la hoja hace el resto: sumas por categoría, ahorro del mes y gráficos.',gn:'Casi toda la configuración es más fácil desde un ordenador; solo el atajo del iPhone, al final, se hace desde el móvil. Descarga la guía y el script, y abre la plantilla de Sheets directamente desde aquí (el enlace también está en la guía en PDF).',b1:'Plantilla de Google Sheets',b1d:'Es de solo lectura: haz tu copia con Archivo > Hacer una copia.',b1b:'Abrir',b2:'Guía de configuración (PDF)',b2d:'Paso a paso, con capturas.',b3:'Script de Apps Script (.txt)',b3d:'Ábrelo, copia todo y pégalo en Apps Script, como explica la guía.',gback:'Fun stuff'}
+     psub:'Proyectos pasados, actuales y futuros.',fsub:'Pequeñas cosas que hago por diversión.',q:'Quiz de capitales de Venezuela',qd:'Adivina la capital de cada estado de Venezuela. Solo o en pareja, con dos niveles de dificultad.',q2:'Quiz de provincias de España',qd2:'Adivina de qué comunidad autónoma es cada una de las 50 provincias. Rondas de 10 o las 50, con modo para repasar tus fallos.',play:'Jugar',g:'Plantilla de control de gastos',gd:'Registra gastos desde el iPhone en segundos. Plantilla de Google Sheets con resúmenes y gráficos automáticos.',dl:'Descargar',gp:'Registra gastos desde el iPhone en unos segundos, sin abrir Google Sheets. Tú tocas un atajo y la hoja hace el resto: sumas por categoría, ahorro del mes y gráficos.',gn:'Casi toda la configuración es más fácil desde un ordenador; solo el atajo del iPhone, al final, se hace desde el móvil. Descarga la guía y el script, y abre la plantilla de Sheets directamente desde aquí (el enlace también está en la guía en PDF).',b1:'Plantilla de Google Sheets',b1d:'Es de solo lectura: haz tu copia con Archivo > Hacer una copia.',b1b:'Abrir',b2:'Guía de configuración (PDF)',b2d:'Paso a paso, con capturas.',b3:'Script de Apps Script (.txt)',b3d:'Ábrelo, copia todo y pégalo en Apps Script, como explica la guía.',gback:'Fun stuff'}
   };
 
   var lang = 'en';
